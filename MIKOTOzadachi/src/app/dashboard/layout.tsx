@@ -44,7 +44,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-[var(--background)]">
       <header className="border-b border-[var(--border)] bg-[var(--card)] px-6 py-3 flex items-center justify-between shrink-0">
         <Link href="/dashboard" className="flex flex-col">
-          <span className="text-[var(--accent)] font-semibold text-lg tracking-tight">Mikoto</span>
+          <span className="text-[var(--accent)] font-semibold text-lg tracking-tight">Flawlessme</span>
           <span className="text-[10px] text-[var(--accent)]/60 -mt-1">планировщик задач</span>
         </Link>
         <nav className="flex gap-1">

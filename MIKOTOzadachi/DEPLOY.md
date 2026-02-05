@@ -1,9 +1,9 @@
-# Деплой Mikoto на Vercel
+# Деплой Flawlessme на Vercel
 
 ## 1. База данных (Neon)
 
 1. Зайдите на [neon.tech](https://neon.tech) и войдите (или зарегистрируйтесь через GitHub).
-2. Создайте новый проект (например, `mikoto`).
+2. Создайте новый проект (например, `flawlessme`).
 3. На странице проекта скопируйте **Connection string** (например, `postgresql://user:pass@ep-xxx.region.aws.neon.tech/neondb?sslmode=require`).
 
 ## 2. Локальный запуск (перед деплоем)
@@ -36,25 +36,25 @@ npm run dev
 ```bash
 git init
 git add .
-git commit -m "Mikoto: платформа задач и отчётности"
+git commit -m "Flawlessme: платформа задач и отчётности"
 git branch -M main
-git remote add origin https://github.com/ВАШ_ЛОГИН/mikoto-tasks.git
+git remote add origin https://github.com/ВАШ_ЛОГИН/flawlessme-tasks.git
 git push -u origin main
 ```
 
-(Замените `ВАШ_ЛОГИН/mikoto-tasks` на свой репозиторий.)
+(Замените `ВАШ_ЛОГИН/flawlessme-tasks` на свой репозиторий.)
 
 ## 4. Подключение к Vercel
 
 1. Зайдите на [vercel.com](https://vercel.com) и войдите через GitHub.
 2. Нажмите **Add New** → **Project**.
-3. Импортируйте репозиторий `mikoto-tasks` (или как вы его назвали).
+3. Импортируйте репозиторий `flawlessme-tasks` (или как вы его назвали).
 4. **Environment Variables** — добавьте:
    - **DATABASE_URL** — тот же Connection string из Neon (Production, Preview, Development).
    - **JWT_SECRET** — та же строка, что и локально (или новая для продакшена).
 5. Нажмите **Deploy**.
 
-Сборка выполнит `prisma generate`, `prisma db push` (создаст таблицы в Neon) и `next build`. После успешного деплоя приложение будет доступно по ссылке вида `https://mikoto-tasks-xxx.vercel.app`.
+Сборка выполнит `prisma generate`, `prisma db push` (создаст таблицы в Neon) и `next build`. После успешного деплоя приложение будет доступно по ссылке вида `https://flawlessme-tasks-xxx.vercel.app`.
 
 ## 5. (Опционально) Интеграция Neon в Vercel
 

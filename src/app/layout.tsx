@@ -14,8 +14,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Mikoto — Задачи и отчётность",
-  description: "Платформа планирования и отчётности для проекта Mikoto",
+  title: "Flawlessme — Задачи и отчётность",
+  description: "Платформа планирования и отчётности для проекта Flawlessme",
 };
 
 export default function RootLayout({

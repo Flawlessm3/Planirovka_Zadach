@@ -1,5 +1,5 @@
 /**
- * Действия и области видимости для модульной системы прав Mikoto.
+ * Действия и области видимости для модульной системы прав Flawlessme.
  * Расширяемо: можно добавлять task:comment, attachment:delete и т.д.
  */
 export const PERMISSION_ACTIONS = {
