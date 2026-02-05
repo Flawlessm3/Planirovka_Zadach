@@ -5,7 +5,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url      = "postgresql://user:password@host:5432/dbname?sslmode=require"
 }
 
 // === Permissions & Roles ===
