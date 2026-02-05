@@ -3,6 +3,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { can, getAccessibleFolderIds } from "@/lib/permissions";
 
+export const dynamic = "force-dynamic";
+
 const MAX_SIZE = 4 * 1024 * 1024; // 4MB (Vercel body limit ~4.5MB)
 
 async function canAccessTask(userId: string, task: { folderId: string | null }): Promise<boolean> {

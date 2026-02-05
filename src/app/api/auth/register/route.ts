@@ -3,6 +3,8 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
 import { createToken, setAuthCookie } from "@/lib/auth";
 
+export const dynamic = "force-dynamic";
+
 function getErrorMessage(e: unknown): string {
   if (e && typeof e === "object" && "message" in e && typeof (e as { message: string }).message === "string") {
     const msg = (e as { message: string }).message;
