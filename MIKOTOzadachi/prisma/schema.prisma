@@ -1,0 +1,96 @@
+// Mikoto Task Platform — PostgreSQL (Vercel/Neon) or SQLite (local)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdTasks   Task[] @relation("CreatedTasks")
+  completedTasks Task[] @relation("CompletedTasks")
+  attachments   TaskAttachment[]
+  roles         Role[] @relation("UserToRole")
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  isDefault   Boolean  @default(false) // доступна при регистрации (кроме Owner)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users   User[]   @relation("UserToRole")
+  permissions Permission[] @relation("RoleToPermission")
+  folders Folder[] @relation("FolderToRole")
+}
+
+model Permission {
+  id     String @id @default(cuid())
+  action String // task:create, folder:view, role:manage, etc.
+  scope  String @default("own") // own | all
+  roles  Role[] @relation("RoleToPermission")
+
+  @@unique([action, scope])
+}
+
+model Folder {
+  id        String   @id @default(cuid())
+  name      String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tasks Task[]
+  roles Role[] @relation("FolderToRole")
+}
+
+model Task {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  priority    String   @default("medium") // low | medium | high | urgent
+  status      String   @default("todo")   // todo | in_progress | done
+  deadline    DateTime?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  folderId     String?
+  folder       Folder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  parentId     String?
+  parent       Task?   @relation("TaskSubtasks", fields: [parentId], references: [id], onDelete: SetNull)
+  children     Task[]  @relation("TaskSubtasks")
+
+  createdById   String
+  createdBy     User   @relation("CreatedTasks", fields: [createdById], references: [id], onDelete: Cascade)
+  completedById String?
+  completedBy   User?  @relation("CompletedTasks", fields: [completedById], references: [id], onDelete: SetNull)
+
+  attachments TaskAttachment[]
+}
+
+model TaskAttachment {
+  id          String   @id @default(cuid())
+  type        String   // text | file | image | video
+  content     String   // text content or URL/base64 for media
+  description String?  // optional text description for file attachments
+  filename    String?
+  mimeType    String?
+  createdAt   DateTime @default(now())
+
+  taskId String
+  task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
