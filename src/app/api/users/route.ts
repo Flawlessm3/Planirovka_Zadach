@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
+
 /** Список пользователей (доступен всем авторизованным) */
 export async function GET() {
   const user = await getCurrentUser();

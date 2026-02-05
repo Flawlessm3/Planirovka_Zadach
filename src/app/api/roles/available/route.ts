@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
+
 /** Публичный список ролей, доступных при регистрации (isDefault, не Owner) */
 export async function GET() {
   const roles = await prisma.role.findMany({

@@ -3,6 +3,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { isOwner } from "@/lib/permissions";
 
+export const dynamic = "force-dynamic";
+
 /** Обновить пользователя (только Owner)
  * - roleIds: массив ID ролей (нельзя редактировать роли других Owner)
  * - responsibility: зона ответственности (можно редактировать у всех, включая Owner)

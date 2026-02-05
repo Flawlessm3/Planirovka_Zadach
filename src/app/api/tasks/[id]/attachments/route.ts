@@ -3,6 +3,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getAccessibleFolderIds } from "@/lib/permissions";
 
+export const dynamic = "force-dynamic";
+
 async function canAccessTask(userId: string, task: { folderId: string | null }): Promise<boolean> {
   if (!task.folderId) return true;
   const ids = await getAccessibleFolderIds(userId);

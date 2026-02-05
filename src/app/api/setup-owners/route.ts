@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
+
 const OWNER_NICKNAMES = ["kazax", "eniiitein", "frenki"];
 
 /** Одноразовый эндпоинт: назначить Owner всем пользователям с этими никами */

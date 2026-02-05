@@ -9,8 +9,6 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-}
-
 // === Permissions & Roles ===
 model Permission {
   id     String @id @default(cuid())
