@@ -5,7 +5,7 @@ const publicPaths = ["/login", "/register", "/"];
 const authPaths = ["/login", "/register"];
 
 export function middleware(request: NextRequest) {
-  const token = request.cookies.get("mikoto_token")?.value;
+  const token = request.cookies.get("flawlessme_token")?.value;
   const { pathname } = request.nextUrl;
   const isPublic = publicPaths.some((p) => p === pathname || pathname.startsWith("/api/auth/login") || pathname.startsWith("/api/auth/register"));
   const isAuthPage = authPaths.some((p) => pathname === p);

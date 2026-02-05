@@ -39,7 +39,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-b from-[var(--background)] to-[#0c0c0f]">
       <div className="w-full max-w-sm">
         <Link href="/" className="block text-center text-[var(--accent)] font-bold text-xl mb-8">
-          Mikoto
+          Flawlessme
         </Link>
         <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
           <h2 className="text-lg font-semibold">Вход</h2>

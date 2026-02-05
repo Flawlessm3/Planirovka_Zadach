@@ -4,14 +4,14 @@ import Link from "next/link";
 
 export default async function Home() {
   const c = await cookies();
-  if (c.get("mikoto_token")?.value) {
+  if (c.get("flawlessme_token")?.value) {
     redirect("/dashboard");
   }
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-b from-[var(--background)] to-[#0c0c0f]">
       <div className="text-center max-w-md">
         <h1 className="text-4xl font-bold tracking-tight text-[var(--accent)] mb-2">
-          Mikoto
+          Flawlessme
         </h1>
         <p className="text-[var(--muted)] mb-8">
           Платформа планирования и отчётности для вашей команды

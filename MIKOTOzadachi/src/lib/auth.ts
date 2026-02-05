@@ -2,7 +2,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
 const SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "mikoto-default-secret-change-in-production"
+  process.env.JWT_SECRET || "flawlessme-default-secret-change-in-production"
 );
 
 export type JWTPayload = { userId: string; email: string; exp?: number };
@@ -24,7 +24,7 @@ export async function verifyToken(token: string): Promise<JWTPayload | null> {
   }
 }
 
-const COOKIE_NAME = "mikoto_token";
+const COOKIE_NAME = "flawlessme_token";
 
 export async function setAuthCookie(token: string) {
   const c = await cookies();

@@ -2,7 +2,7 @@
 export const ROLE_OWNER_NAME = "Owner";
 
 /**
- * Permission service for Mikoto task platform.
+ * Permission service for Flawlessme task platform.
  * Actions: task:create | task:edit | task:delete | task:view | task:status | task:attachment
  *          folder:create | folder:edit | folder:delete | folder:view
  *          role:manage

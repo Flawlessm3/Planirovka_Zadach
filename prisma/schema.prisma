@@ -1,4 +1,4 @@
-// Mikoto Task Platform — PostgreSQL (Vercel/Neon) or SQLite (local)
+// Flawlessme Task Platform — PostgreSQL (Vercel/Neon) or SQLite (local)
 generator client {
   provider = "prisma-client-js"
 }
